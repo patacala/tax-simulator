@@ -1,0 +1,170 @@
+Certainly! Here’s a **minimal, production-ready Database Schema** and **State Management** design for your **W-2 Tax Pre-Filing Simulator**, following your requirements and the project’s architecture.
+
+---
+
+# 1. Database Schema
+
+**Principles:**
+- Only store what is necessary for user experience (e.g., saving simulations, not every calculation).
+- All user-specific data references `user_id` (default: `next_auth.uid()`).
+- No table name matches any column name.
+- No unnecessary prefixes or generic names.
+- Use singular, lowercase table and column names.
+
+---
+
+```sql
+-- Users are managed by next_auth, so not included here.
+
+create table simulation (
+  id identity primary key,
+  user_id uuid not null default next_auth.uid(),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  filing_status text not null, -- 'single' or 'married_joint'
+  taxpayer_first_name text not null,
+  taxpayer_last_name text not null,
+  spouse_first_name text,      -- nullable if not joint
+  spouse_last_name text        -- nullable if not joint
+);
+
+create table dependent (
+  id identity primary key,
+  simulation_id bigint not null references simulation(id) on delete cascade,
+  first_name text not null,
+  last_name text not null,
+  relationship text not null,
+  age integer not null
+);
+
+create table w2 (
+  id identity primary key,
+  simulation_id bigint not null references simulation(id) on delete cascade,
+  owner text not null, -- 'taxpayer' or 'spouse'
+  employer_name text not null,
+  wages numeric(12,2) not null,
+  federal_withholding numeric(12,2) not null,
+  start_date date,
+  end_date date
+);
+
+-- Optionally, store calculation results for audit/history:
+create table simulation_result (
+  id identity primary key,
+  simulation_id bigint not null references simulation(id) on delete cascade,
+  calculated_at timestamptz not null default now(),
+  gross_income numeric(12,2) not null,
+  standard_deduction numeric(12,2) not null,
+  taxable_income numeric(12,2) not null,
+  estimated_tax numeric(12,2) not null,
+  total_withholding numeric(12,2) not null,
+  credits numeric(12,2) not null,
+  refund_or_balance numeric(12,2) not null,
+  flags jsonb not null -- array of strings
+);
+```
+
+**Notes:**
+- All user-specific data is tied to `user_id`.
+- All W-2s and dependents are linked to a simulation.
+- Calculation results are optional; you can omit `simulation_result` if you only want to store input data.
+
+---
+
+# 2. State Management
+
+**Principles:**
+- State mirrors the minimal data needed for the UI and calculation engine.
+- Types are strongly defined for type safety.
+- State is easy to reset, update, and extend.
+
+---
+
+```ts
+// types/tax.types.ts
+
+export type FilingStatus = 'single' | 'married_joint';
+
+export interface Dependent {
+  id: string; // local uuid or db id
+  firstName: string;
+  lastName: string;
+  relationship: string;
+  age: number;
+}
+
+export interface W2 {
+  id: string; // local uuid or db id
+  owner: 'taxpayer' | 'spouse';
+  employerName: string;
+  wages: number;
+  federalWithholding: number;
+  startDate?: string; // ISO date
+  endDate?: string;   // ISO date
+}
+
+export interface Taxpayer {
+  firstName: string;
+  lastName: string;
+}
+
+export interface Spouse {
+  firstName: string;
+  lastName: string;
+}
+
+export interface SimulationInput {
+  id?: string; // db id if loaded from db
+  filingStatus: FilingStatus;
+  taxpayer: Taxpayer;
+  spouse?: Spouse;
+  dependents: Dependent[];
+  w2s: W2[];
+}
+
+export interface TaxCalculationResult {
+  grossIncome: number;
+  standardDeduction: number;
+  taxableIncome: number;
+  estimatedTax: number;
+  totalWithholding: number;
+  credits: number;
+  refundOrBalance: number;
+  flags: string[];
+}
+
+// State management (e.g., Zustand, React Context, or Redux)
+export interface TaxSimulatorState {
+  simulation: SimulationInput;
+  result: TaxCalculationResult | null;
+  // Actions:
+  setSimulation: (input: SimulationInput) => void;
+  updateSimulation: (updates: Partial<SimulationInput>) => void;
+  setResult: (result: TaxCalculationResult | null) => void;
+  reset: () => void;
+}
+```
+
+---
+
+## **Summary Table**
+
+| Table/Type         | Purpose                                 | Key Columns/Fields                |
+|--------------------|-----------------------------------------|-----------------------------------|
+| simulation         | Stores each simulation session          | id, user_id, filing_status, names |
+| dependent          | Stores dependents per simulation        | id, simulation_id, names, age     |
+| w2                 | Stores W-2s per simulation              | id, simulation_id, owner, wages   |
+| simulation_result* | Stores calculation results (optional)   | id, simulation_id, result fields  |
+| TaxSimulatorState  | UI state for current simulation session | simulation, result, actions       |
+
+---
+
+## **How to Use**
+
+- **Database**: Save/load simulations for users, including dependents and W-2s.
+- **State**: Manage the current simulation in the UI, pass to calculation engine, display results.
+
+---
+
+**This schema and state are minimal, extensible, and map directly to your UI and calculation logic.**  
+Let me know if you want code for CRUD operations, or a sample Zustand/Context implementation!

@@ -1,0 +1,113 @@
+Absolutely! Here’s the **minimal, clean project structure** for your **W-2 Tax Pre-Filing Simulator** app, based on your Next.js SaaS starter template. This structure **removes all example app code** (like notes/dashboard), keeps all auth/payment logic intact, and introduces only the necessary folders/files for your simulator.
+
+---
+
+## 📁 Project Structure (Tree View)
+
+```plaintext
+├── app/
+│   ├── app/
+│   │   ├── tax-simulator/                # Main simulator app (authenticated)
+│   │   │   ├── layout.tsx                # Simulator layout (with disclaimer/header)
+│   │   │   └── page.tsx                  # Entry point: intro, start button
+│   │   └── ...                           # (Other authenticated routes, e.g. profile, billing)
+│   ├── actions/
+│   │   ├── auth.ts                       # Auth actions (from template)
+│   │   └── stripe.ts                     # Stripe actions (from template)
+│   ├── api/
+│   │   ├── auth/                         # Auth API (from template)
+│   │   ├── (payment)/                    # Payment API (from template)
+│   │   ├── profile/                      # Profile API (from template)
+│   │   └── webhook/                      # Stripe webhooks (from template)
+│   ├── success/                          # Payment success pages (from template)
+│   ├── layout.tsx                        # Root layout (providers, theme)
+│   └── page.tsx                          # Public landing page (unauthenticated)
+│
+├── components/
+│   ├── app/                              # App-wide components (header, etc.)
+│   │   └── Header.tsx                    # Updated header (palette, typography)
+│   ├── tax-simulator/                    # Simulator-specific UI
+│   │   ├── W2Form.tsx                    # W-2 input form
+│   │   ├── DependentForm.tsx             # Dependent input form
+│   │   ├── FilingStatusSelector.tsx      # Filing status radio group
+│   │   ├── TaxSummary.tsx                # Summary card
+│   │   ├── Form1040Simulated.tsx         # Simulated 1040 output
+│   │   ├── Disclaimers.tsx               # Always-visible disclaimer
+│   │   └── Insights.tsx                  # Educational insights/flags
+│   ├── stripe/                           # Stripe UI (from template)
+│   ├── ui/                               # Base UI (shadcn/ui, buttons, etc.)
+│   ├── user/                             # Auth UI (from template)
+│   ├── CheckoutButton.tsx                # Stripe checkout (from template)
+│   ├── Pricing.tsx                       # Pricing (from template)
+│   ├── SessionProvider.tsx               # Auth session provider (from template)
+│   ├── sign-in.tsx                       # Sign in (from template)
+│   └── sign-out.tsx                      # Sign out (from template)
+│
+├── lib/
+│   ├── hooks/                            # Custom React hooks (if needed)
+│   ├── tax/                              # Tax calculation logic (pure, testable)
+│   │   ├── engine.ts                     # Pure calculation engine
+│   │   ├── models.ts                     # Data models/types
+│   │   ├── irs-tables.ts                 # IRS constants/tables
+│   │   ├── formatters.ts                 # Output formatting (1040, summary)
+│   │   └── insights.ts                   # Insights/flags logic
+│   ├── auth.config.ts                    # Auth config (from template)
+│   ├── auth.ts                           # Auth utils (from template)
+│   ├── authSendRequest.ts                # Auth request handlers (from template)
+│   ├── mail.ts                           # Email config (from template)
+│   └── utils.ts                          # General utils
+│
+├── types/
+│   ├── tax.types.ts                      # Tax-related types/interfaces
+│   ├── database.types.ts                 # DB types (from template)
+│   └── next-auth.d.ts                    # Auth types (from template)
+│
+├── utils/
+│   ├── supabase/                         # Supabase client/utils (from template)
+│   │   ├── client.ts
+│   │   ├── front.ts
+│   │   ├── server.ts
+│   │   └── user.ts
+│   └── stripe.ts                         # Stripe utils (from template)
+│
+├── supabase/
+│   └── config.toml                       # Supabase config (from template)
+│
+├── public/                               # Static assets (palette image, etc.)
+├── .env.local                            # Env vars
+├── config.ts                             # App config
+├── middleware.ts                         # Auth/routing middleware
+├── [config files]                        # next.config.ts, tailwind.config.ts, etc.
+```
+
+---
+
+## 🟢 **What’s Removed?**
+- All example app code: `notes/`, `dashboard/` folders are **gone**.
+- Only **tax-simulator** is present as the main app feature.
+
+## 🟢 **What’s Kept?**
+- All **auth** and **payment** logic, files, and routes.
+- All **core template structure** for SaaS, user, and billing.
+
+## 🟢 **What’s Added?**
+- `app/app/tax-simulator/` for all simulator pages.
+- `components/tax-simulator/` for all simulator UI.
+- `lib/tax/` for all pure calculation logic, IRS tables, formatters, insights.
+- `types/tax.types.ts` for all tax-related types.
+
+---
+
+## 🟢 **Minimal, Extensible, and Clean**
+- **All simulator logic is isolated** in its own folders.
+- **No bloat** from example apps.
+- **Easy to extend**: add new tax features, forms, or logic in the right place.
+- **Auth and payment** will continue to work as before.
+
+---
+
+**You can now start with `app/app/tax-simulator/page.tsx` for the intro, and build out each step as described.**
+
+---
+
+Let me know if you want a code scaffold for any of these files!

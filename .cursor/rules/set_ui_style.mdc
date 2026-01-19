@@ -1,0 +1,292 @@
+Here is a **detailed UI description document** for the provided screenshot, following your requirements and using **Tailwind CSS** and **shadcn/ui** component conventions.
+
+---
+
+# UI Description Document
+
+---
+
+## 1. **Component Structure & Hierarchy**
+
+### **Main Container**
+- **Header (Top Bar)**
+  - Logo (left)
+  - Navigation: "Small Business", "Accountants"
+  - Right: "Talk to Sales", "Sign in"
+- **Hero Section**
+  - Main headline: "Get it done."
+  - CTA Button: "Buy now and save 50%"
+  - Floating tags (top right): "Payroll", "Accounting", "Marketing", "Sales & Get Paid"
+- **Stats Bar**
+  - 3 columns: "28 years experiences", "4.3/5", "Millions of customers"
+- **Plans Section**
+  - Title: "Plans for every stage"
+  - Stepper: "Select plan", "Add Payroll (optional)", "Checkout"
+  - Plans Grid:
+    - Promo Card: "50% OFF QuickBooks Online"
+    - 3 Plan Cards: "Simple Start", "Plus" (highlighted), "Advanced"
+- **Floating Chat Button** (bottom right): "Talk to sales"
+
+---
+
+## 2. **Layout Structure**
+
+- **Header**: `flex justify-between items-center px-6 py-2 bg-black text-white`
+- **Hero**: `flex flex-col items-center bg-black text-white py-16`
+- **Stats Bar**: `flex justify-center gap-8 bg-gray-800 text-white rounded-xl px-8 py-6 mt-[-40px] relative z-10`
+- **Plans Section**: `flex flex-col items-center bg-white py-16`
+  - **Stepper**: `flex items-center gap-8 mb-8`
+  - **Plans Grid**: `grid grid-cols-4 gap-6 w-full max-w-6xl`
+    - **Promo Card**: `col-span-1 bg-green-300 rounded-xl p-6 flex flex-col justify-center`
+    - **Plan Cards**: `col-span-1 bg-white rounded-xl border border-gray-200 p-6 flex flex-col`
+      - **Highlight (Plus)**: `border-2 border-black relative`
+      - **Customer Favorite Tag**: `absolute -top-6 left-1/2 -translate-x-1/2 bg-black text-white rounded-t-xl px-4 py-1 text-xs`
+- **Chat Button**: `fixed bottom-6 right-6 bg-white rounded-full shadow-lg flex items-center px-4 py-2`
+
+---
+
+## 3. **Style Guide**
+
+### **Color Palette**
+- **Primary Green**: `#4ee36b` (Tailwind: `bg-green-400` or custom)
+- **Black**: `#000000` (Tailwind: `bg-black`)
+- **White**: `#ffffff` (Tailwind: `bg-white`)
+- **Gray**: 
+  - Dark Gray: `#23272a` (Tailwind: `bg-gray-800`)
+  - Light Gray: `#f5f5f5` (Tailwind: `bg-gray-100`)
+  - Borders: `#e5e7eb` (Tailwind: `border-gray-200`)
+- **Accent Blue** (for icons): `#2563eb` (Tailwind: `text-blue-600`)
+
+### **Typography**
+- **Font Family**: `Inter, sans-serif`
+- **Headings**: 
+  - Hero: `text-5xl font-light`
+  - Section: `text-2xl font-normal`
+- **Body**: `text-base font-normal`
+- **Plan Prices**: `text-2xl font-semibold`
+- **Muted/Secondary**: `text-gray-500 text-sm`
+- **Buttons**: `font-medium text-base`
+
+### **Spacing**
+- **Section Padding**: `py-16`
+- **Card Padding**: `p-6`
+- **Grid Gap**: `gap-6`
+- **Button Padding**: `px-6 py-3`
+- **Stepper Gap**: `gap-8`
+- **Stats Bar**: `px-8 py-6`
+
+---
+
+## 4. **Component Details & Tailwind/Shadcn Mapping**
+
+### **Header**
+```jsx
+<header className="flex justify-between items-center px-6 py-2 bg-black text-white">
+  {/* Logo & Nav */}
+  <div className="flex items-center gap-4">
+    <Logo />
+    <nav className="flex gap-4 text-sm">
+      <a href="#">Small Business</a>
+      <a href="#">Accountants</a>
+    </nav>
+  </div>
+  {/* Right Side */}
+  <div className="flex items-center gap-6 text-sm">
+    <span>Talk to Sales: 1-888-424-0370</span>
+    <a href="#">Sign in</a>
+  </div>
+</header>
+```
+
+### **Hero Section**
+```jsx
+<section className="flex flex-col items-center bg-black text-white py-16">
+  <h1 className="text-5xl font-light mb-8">Get it done.</h1>
+  <Button className="bg-green-400 text-black px-6 py-3 rounded-lg font-medium mb-8">
+    Buy now and save 50%
+  </Button>
+  {/* Floating Tags */}
+  <div className="absolute top-8 right-16 flex flex-col gap-4">
+    <Tag>Payroll</Tag>
+    <Tag>Accounting</Tag>
+    <Tag>Marketing</Tag>
+    <Tag>Sales & Get Paid</Tag>
+  </div>
+</section>
+```
+
+### **Stats Bar**
+```jsx
+<div className="flex justify-center gap-8 bg-gray-800 text-white rounded-xl px-8 py-6 mt-[-40px] relative z-10">
+  <div>
+    <div className="font-medium">28 years experiences</div>
+    <div className="text-sm text-gray-300">Helping small businesses</div>
+  </div>
+  <div className="border-l border-gray-600 h-10 mx-8"></div>
+  <div>
+    <div className="font-medium flex items-center gap-2">
+      4.3/5 <Stars />
+    </div>
+    <div className="text-sm text-gray-300">6700+ customer reviews on Capterra</div>
+  </div>
+  <div className="border-l border-gray-600 h-10 mx-8"></div>
+  <div>
+    <div className="font-medium">Millions of customers</div>
+    <div className="text-sm text-gray-300">use QuickBooks globally</div>
+  </div>
+</div>
+```
+
+### **Plans Section**
+```jsx
+<section className="flex flex-col items-center bg-white py-16">
+  <h2 className="text-2xl font-normal mb-8">Plans for every stage</h2>
+  {/* Stepper */}
+  <div className="flex items-center gap-8 mb-8">
+    <div className="flex items-center gap-2">
+      <span className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center">1</span>
+      <span className="font-medium">Select plan</span>
+    </div>
+    <div className="w-12 h-px bg-gray-200"></div>
+    <div className="flex items-center gap-2">
+      <span className="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center">2</span>
+      <span className="text-gray-500">Add Payroll (optional)</span>
+    </div>
+    <div className="w-12 h-px bg-gray-200"></div>
+    <div className="flex items-center gap-2">
+      <span className="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center">3</span>
+      <span className="text-gray-500">Checkout</span>
+    </div>
+  </div>
+  {/* Plans Grid */}
+  <div className="grid grid-cols-4 gap-6 w-full max-w-6xl">
+    {/* Promo Card */}
+    <div className="col-span-1 bg-green-300 rounded-xl p-6 flex flex-col justify-center">
+      <div className="font-bold text-lg mb-2">50% OFF QuickBooks Online</div>
+      <div className="text-sm">for 3 months*</div>
+    </div>
+    {/* Plan Cards */}
+    <PlanCard
+      title="Simple Start"
+      price="$19/mo"
+      oldPrice="$38"
+      users="1 user"
+      features={["Intuit Assist", "Smart expense organization", ...]}
+      highlight={false}
+    />
+    <PlanCard
+      title="Plus"
+      price="$57.50/mo"
+      oldPrice="$115"
+      users="5 users"
+      features={["Intuit Assist", "AI-powered reconciliation", ...]}
+      highlight={true}
+      tag="CUSTOMER FAVORITE"
+    />
+    <PlanCard
+      title="Advanced"
+      price="$137.50/mo"
+      oldPrice="$275"
+      users="25 users"
+      features={["Intuit Assist", "Finance Agent", ...]}
+      highlight={false}
+    />
+  </div>
+</section>
+```
+
+### **Plan Card Example**
+```jsx
+<div className={cn(
+  "bg-white rounded-xl border p-6 flex flex-col relative",
+  highlight && "border-2 border-black"
+)}>
+  {tag && (
+    <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-black text-white rounded-t-xl px-4 py-1 text-xs">
+      {tag}
+    </div>
+  )}
+  <div className="font-semibold text-lg mb-2">{title}</div>
+  <div className="flex items-baseline gap-2 mb-2">
+    <span className="line-through text-gray-400">{oldPrice}</span>
+    <span className="text-2xl font-semibold">{price}</span>
+  </div>
+  <div className="text-sm text-gray-500 mb-4">Save 50% for 3 months*</div>
+  <Button className="bg-green-400 text-black px-6 py-3 rounded-lg font-medium mb-4">
+    Choose plan
+  </Button>
+  <div className="text-sm mb-2">{users}</div>
+  <div className="text-sm text-gray-500 mb-2">Includes access for your accountant</div>
+  <div className="border-t border-gray-200 my-2"></div>
+  <div className="flex flex-col gap-2">
+    {features.map(f => (
+      <div className="flex items-center gap-2">
+        <CheckIcon className="text-green-400" />
+        <span>{f}</span>
+      </div>
+    ))}
+  </div>
+</div>
+```
+
+### **Chat Button**
+```jsx
+<div className="fixed bottom-6 right-6 bg-white rounded-full shadow-lg flex items-center px-4 py-2 gap-2 cursor-pointer">
+  <ChatIcon className="text-green-400" />
+  <span className="font-medium">Talk to sales</span>
+</div>
+```
+
+---
+
+## 5. **Responsiveness**
+
+- **Header**: Collapses to hamburger menu on mobile.
+- **Hero**: Centered, text scales down, floating tags stack or hide on mobile.
+- **Stats Bar**: Stacks vertically on small screens.
+- **Plans Grid**: 
+  - `grid-cols-1` on mobile, `grid-cols-2` on tablet, `grid-cols-4` on desktop.
+  - Cards stack vertically on small screens.
+- **Chat Button**: Remains fixed, scales down on mobile.
+
+---
+
+## 6. **shadcn/ui & Tailwind Usage**
+
+- Use `Button`, `Card`, `Badge`, and `Avatar` from shadcn/ui where appropriate.
+- All custom styling via Tailwind utility classes.
+- Use `cn()` utility for conditional classes (as in shadcn/ui).
+- Use `@/components/ui/button`, `@/components/ui/card`, etc. for imports.
+
+---
+
+## 7. **Animations & Interactivity**
+
+- **Button hover**: `hover:bg-green-500 transition`
+- **Plan Card hover**: `hover:shadow-lg transition`
+- **Stepper**: Active step is black, others are gray.
+- **Chat Button**: Scales up slightly on hover.
+
+---
+
+## 8. **Accessibility**
+
+- All buttons have `aria-label`.
+- Sufficient color contrast.
+- Keyboard navigable.
+
+---
+
+## 9. **Summary Table**
+
+| Section         | Component         | Tailwind Classes / shadcn Components                |
+|-----------------|------------------|-----------------------------------------------------|
+| Header          | Flex container   | `flex justify-between items-center px-6 py-2 bg-black text-white` |
+| Hero            | Headline, Button | `text-5xl font-light`, `bg-green-400 px-6 py-3 rounded-lg` |
+| Stats Bar       | Flex, Columns    | `flex gap-8 bg-gray-800 text-white rounded-xl px-8 py-6` |
+| Plans Section   | Grid, Cards      | `grid grid-cols-4 gap-6`, `bg-white rounded-xl border p-6` |
+| Chat Button     | Fixed, Flex      | `fixed bottom-6 right-6 bg-white rounded-full shadow-lg flex items-center px-4 py-2` |
+
+---
+
+**This document provides a comprehensive breakdown for replicating the UI using Tailwind and shadcn/ui, ensuring pixel-perfect accuracy and responsiveness.**
