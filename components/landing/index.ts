@@ -1,6 +1,7 @@
 // Landing Page Components
 // Centralized exports for cleaner imports
 
+export { default as LandingHeader } from './LandingHeader';
 export { default as HeroSection } from './HeroSection';
 export { default as TrustSignals } from './TrustSignals';
 export { default as ProblemSolution } from './ProblemSolution';

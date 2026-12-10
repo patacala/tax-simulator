@@ -2,6 +2,7 @@
   "name": "next-saas-starter",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
@@ -9,6 +10,7 @@
     "lint": "next lint",
     "email": "email dev",
     "lint:ts": "tsc --noEmit",
+    "export:zip": "bash scripts/export-zip.sh",
     "stripe:listen": "stripe listen --forward-to localhost:3000/api/webhook/stripe"
   },
   "dependencies": {

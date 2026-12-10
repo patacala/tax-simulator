@@ -3,25 +3,29 @@
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import CheckoutButton from '@/components/CheckoutButton';
+import config from '@/config';
 
 export default function PricingSection() {
-  const freeFeatures = [
-    'Basic tax calculation',
-    'Single filing status',
-    'One W-2 entry',
-    'Refund estimate',
-  ];
-
-  const paidFeatures = [
-    'Multi W-2 support (you + spouse)',
-    'Joint vs Separate comparison',
-    'Form 1040 draft with all lines',
-    'Smart tax flags & insights',
-    'PDF export (clearly marked simulation)',
-    'Job change detection',
-    'Save & edit simulations',
-    'Priority support',
-  ];
+  // Plan features específicos para Tax Simulator
+  const planFeatures = {
+    free: [
+      'Basic tax calculation',
+      'Single filing status',
+      'One W-2 entry',
+      'Refund estimate',
+    ],
+    basic: [
+      'Multi W-2 support (you + spouse)',
+      'Joint vs Separate comparison',
+      'Form 1040 draft with all lines',
+      'Smart tax flags & insights',
+      'PDF export (clearly marked simulation)',
+      'Job change detection',
+      'Save & edit simulations',
+      'Priority support',
+    ],
+  };
 
   return (
     <section id="pricing" className="bg-slate-50 py-20 lg:py-28">
@@ -41,19 +45,21 @@ export default function PricingSection() {
           {/* Free Plan */}
           <div className="bg-white rounded-2xl border-2 border-slate-200 p-8 hover:border-emerald-300 hover:shadow-xl transition-all duration-300 transform hover:scale-105">
             <div className="mb-6">
-              <h3 className="text-2xl font-bold text-slate-900 mb-2">Free Preview</h3>
+              <h3 className="text-2xl font-bold text-slate-900 mb-2">
+                {config.stripe.free.name}
+              </h3>
               <div className="flex items-baseline gap-2 mb-4">
                 <span className="text-5xl font-bold text-slate-900">$0</span>
               </div>
               <p className="text-slate-600">
-                Perfect for simple W-2 situations—see if this tool works for you
+                {config.stripe.free.description || 'Perfect for simple W-2 situations—see if this tool works for you'}
               </p>
             </div>
 
             <div className="mb-8">
               <p className="text-sm font-medium text-slate-900 mb-4">What's included:</p>
               <ul className="space-y-3">
-                {freeFeatures.map((feature, index) => (
+                {planFeatures.free.map((feature, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                     <span className="text-slate-700">{feature}</span>
@@ -86,20 +92,22 @@ export default function PricingSection() {
             </div>
 
             <div className="mb-6 text-white">
-              <h3 className="text-2xl font-bold mb-2">Complete Simulation</h3>
+              <h3 className="text-2xl font-bold mb-2">
+                {config.stripe.basic.name}
+              </h3>
               <div className="flex items-baseline gap-2 mb-4">
-                <span className="text-5xl font-bold">$29</span>
+                <span className="text-5xl font-bold">${config.stripe.basic.monthPrice}</span>
                 <span className="text-emerald-100">one-time</span>
               </div>
               <p className="text-emerald-50">
-                Everything you need for complex W-2 scenarios and confident filing
+                {config.stripe.basic.description || 'Everything you need for complex W-2 scenarios and confident filing'}
               </p>
             </div>
 
             <div className="mb-8">
               <p className="text-sm font-medium text-white mb-4">Everything in Free, plus:</p>
               <ul className="space-y-3">
-                {paidFeatures.map((feature, index) => (
+                {planFeatures.basic.map((feature, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-emerald-200 flex-shrink-0 mt-0.5" />
                     <span className="text-white">{feature}</span>
@@ -108,19 +116,11 @@ export default function PricingSection() {
               </ul>
             </div>
 
-            <Button 
-              size="lg" 
-              className="w-full py-6 text-lg bg-white text-emerald-600 hover:bg-emerald-50 shadow-2xl hover:shadow-white/30 transform hover:scale-105 transition-all duration-300 group relative overflow-hidden"
-              asChild
-            >
-              <Link href="/tax-simulator">
-                <span className="relative z-10 flex items-center justify-center">
-                  Start Simulation
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-emerald-100 to-cyan-100 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </Link>
-            </Button>
+            <CheckoutButton 
+              priceId={config.stripe.basic.monthPriceId}
+              productId={config.stripe.basic.productId}
+              className="w-full py-6 text-lg bg-white text-emerald-600 hover:bg-emerald-50 shadow-2xl hover:shadow-white/30 transform hover:scale-105 transition-all duration-300 group relative overflow-hidden rounded-lg font-medium"
+            />
 
             <p className="mt-4 text-center text-sm text-emerald-100">
               One-time payment · No subscription · Use for current tax year
@@ -157,4 +157,3 @@ export default function PricingSection() {
     </section>
   );
 }
-

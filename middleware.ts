@@ -3,13 +3,13 @@ import NextAuth from "next-auth"
 import { NextResponse } from "next/server"
 
 export const config = {
-	matcher: ["/app"],
+	matcher: ["/app/:path*", "/tax-simulator"],
 };
 
 const { auth } = NextAuth(authConfig)
 
 export default auth((req) => {
 	if (!req.auth) {
-		return NextResponse.redirect(new URL("/api/auth/signin", req.url));
+		return NextResponse.redirect(new URL("/api/auth/signin?callbackUrl=" + encodeURIComponent(req.url), req.url));
 	}
 });

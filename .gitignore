@@ -45,4 +45,7 @@ next-env.d.ts
 
 # Cloudflare
 .dev.vars
-.wrangler 
+.wrangler
+
+# sanitized share archives
+/exports 
