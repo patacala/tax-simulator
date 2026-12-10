@@ -116,7 +116,7 @@ export default function LandingFooter() {
         <div className="border-t border-slate-800 pt-8">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-sm text-slate-500">
-              © {currentYear} W-2 Tax Simulator. All rights reserved.
+              © {currentYear} W-2 Tax Simulator. Licensed under the MIT License.
             </p>
             
             <div className="flex gap-6 text-sm text-slate-500">

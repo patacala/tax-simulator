@@ -163,7 +163,7 @@ max_frequency = "5s"
 
 # Use pre-defined map of phone number to OTP for testing.
 # [auth.sms.test_otp]
-# 4152127777 = "123456"
+# "<test-phone>" = "<otp>"
 
 # Configure logged in session timeouts.
 # [auth.sessions]
